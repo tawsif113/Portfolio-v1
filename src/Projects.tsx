@@ -65,7 +65,7 @@ export function Projects() {
             {project.stack.map(tool => <li key={tool}>{tool}</li>)}
           </ul>
           <div className="project-links">
-            {project.art === 'bell' && <DeliveryWalkthrough />}
+            {project.title === 'NotifyFlow' && <DeliveryWalkthrough />}
             {project.url === lab && <a className="link" href="#case-study">Case study <ArrowRight /></a>}
             <a className="link source" href={project.url} target="_blank" rel="noreferrer" aria-label={'View ' + project.title + ' on GitHub'}>
               <Github /> GitHub <ArrowUpRight />

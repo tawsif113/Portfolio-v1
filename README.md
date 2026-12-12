@@ -1,47 +1,35 @@
-# Professional Portfolio — Kazi Md. Tawsif Rahman
+# Kazi Md. Tawsif Rahman · Portfolio
 
-Static professional portfolio focused on backend software engineering.
+[Live portfolio](https://tawsif-portfolio.flaro-tech.com/) · [Cloudflare Pages](https://portfolio-v1-bhh.pages.dev/)
 
-## Current emphasis
+A React and TypeScript portfolio featuring full-stack and backend projects, professional experience at BRAC IT, and research. The NotifyFlow walkthrough traces a broadcast from a React dashboard to Spring Boot, PostgreSQL, RabbitMQ, and WebSocket subscribers. The six Spring Boot Rescue Lab reports describe controlled experiments.
 
-The portfolio is structured around engineering evidence rather than a generic project gallery. The flagship case study is [Spring Boot Rescue Lab](https://github.com/tawsif113/spring-boot-rescue-lab), which documents six production-style backend failures and their remediations:
+## Development
 
-- N+1 SQL/query amplification
-- duplicate orders caused by retries
-- inventory overselling under concurrency
-- broken object-level authorization
-- lost integration events across PostgreSQL and RabbitMQ
-- Redis hot-key cache stampedes and transaction-safe cache invalidation
+Use Node.js 22 or 24 with npm.
 
-Each incident links to its root-cause analysis, design trade-offs, implementation, regression tests, and reproducible evidence.
+```sh
+npm ci
+npm run dev
+```
 
-## Professional résumé and experience
+Open http://127.0.0.1:5173 and refresh after editing. The development server builds the React client in memory. Rebuild to pick up HTML template or font changes.
 
-The hero, contact section, and footer link to the committed two-page [Java backend résumé](assets/Tawsif_Rahman_Java_Backend_Resume.pdf). The PDF is served directly with the site; no external file-sharing service is required. The exact PDF must be replaced whenever a newer approved résumé is provided; this text-only update does not replace the binary asset.
+- Edit projects, stack labels, work history, and links in [src/content.ts](src/content.ts).
+- Edit the layout in [src/App.tsx](src/App.tsx), [src/Header.tsx](src/Header.tsx), and [src/Projects.tsx](src/Projects.tsx).
+- Edit metadata in [src/page.html](src/page.html) and responsive styles in [styles.css](styles.css).
+- The existing [Java backend résumé](assets/Tawsif_Rahman_Java_Backend_Resume.pdf) is served locally. Replace the file with an updated PDF when available. Both download links share the same path.
+- The two WebP illustrations are local. The six project illustrations share a 3 × 2 sprite sheet. Fontsource provides the self-hosted fonts and their licenses in [assets/fonts](assets/fonts).
 
-The professional experience section reflects the approved résumé's CRM, ticketing, and loan-proposal work. A compact three-domain summary now precedes the extensive Rescue Lab case study, and the loan-proposal section explicitly identifies 21 composable business specifications. Enterprise IAM Lab is included alongside the existing independent systems work. Rescue Lab metrics are explicitly identified as controlled lab results. Achievement and publication DOI links match the supplied CVs. The Java 25 / Spring Boot 4 version label explicitly describes the independent lab stack rather than every production service.
+## Build, test, and deploy
 
-To update the résumé, replace `assets/Tawsif_Rahman_Java_Backend_Resume.pdf` and review the three download links and professional experience copy together.
+```sh
+npm run build
+npm test
+```
 
-## Design
+The build type-checks the components, renders HTML with React DOM, bundles the client with esbuild, and copies the fonts. The client hydrates the page to enable filters, the walkthrough, the clock, theme selection, and the mobile menu. Core content, links, and incident disclosures also work without JavaScript.
 
-The visual system uses a restrained professional palette:
+Cloudflare Pages publishes the repository root. Commit the generated **index.html**, **assets/portfolio.js**, and any updated fonts alongside source edits. The build adds content hashes to script and stylesheet URLs. The email markers in the HTML prevent Cloudflare from changing the contact markup before hydration.
 
-- navy for high-signal case-study sections
-- white/slate surfaces for resume content
-- blue as the only primary accent
-- Inter + JetBrains Mono typography
-
-The site is responsive, accessible, and intentionally framework-free.
-
-## Stack
-
-- Semantic HTML
-- Modern CSS
-- No JavaScript dependency
-- No framework or build step
-
-## Run locally
-
-Open `index.html` directly in a browser, or serve the directory with any static file server.
-
+Push a branch to review a Pages preview. Updates to **main** publish the production site automatically. No Cloudflare credentials are needed in the repository.

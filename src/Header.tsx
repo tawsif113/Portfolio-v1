@@ -29,11 +29,16 @@ export function Header() {
     const sections = navigation.map(([id]) => document.getElementById(id)!)
     const update = () => {
       const active = sections.filter(section => section.getBoundingClientRect().top <= 120).at(-1)
-      setCurrent(active?.id ?? 'top')
+      const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2
+      setCurrent(atEnd ? 'background' : active?.id ?? 'top')
     }
     update()
     window.addEventListener('scroll', update, { passive: true })
-    return () => window.removeEventListener('scroll', update)
+    window.addEventListener('resize', update)
+    return () => {
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+    }
   }, [])
 
   useEffect(() => {
@@ -59,9 +64,9 @@ export function Header() {
 
   return <header>
     <div className="container header-inner">
-      <a href="#top" className="brand" onClick={() => setOpen(false)}>
+      <a href="#top" aria-label="Tawsif Rahman" className="brand" onClick={() => setOpen(false)}>
         <img src="assets/mark.svg" width="37" height="37" alt="" />
-        Tawsif Rahman
+        <span>Tawsif<span className="surname"> Rahman</span></span>
       </a>
       <button className="icon-button js menu" aria-label={open ? 'Close menu' : 'Open menu'}
         ref={toggle} aria-expanded={open} aria-controls="navigation" onClick={() => setOpen(!open)}>
