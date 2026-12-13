@@ -3,6 +3,7 @@ export const linkedin = 'https://linkedin.com/in/tawsifrahman113'
 export const academic = 'https://research.tawsifrahman.flaro-tech.com'
 export const email = 'tawsifcse113@gmail.com'
 export const resume = 'assets/Tawsif_Rahman_Java_Backend_Resume.pdf'
+export const loanDemo = 'https://loandesk-tawsif113.vercel.app/'
 export const loanDesk = github + '/LoanDesk'
 export const lab = github + '/spring-boot-rescue-lab'
 

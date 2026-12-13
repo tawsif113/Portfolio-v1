@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronDown, Github, Play, X } from 'lucide-react'
-import { consistencyStep, incidents, lab, loanDesk, loanRoutes, loanSteps, projects } from './content'
+import { consistencyStep, incidents, lab, loanDemo, loanDesk, loanRoutes, loanSteps, projects } from './content'
 
 type Filter = 'All' | (typeof projects)[number]['category']
 const filters: Filter[] = ['All', 'Full-stack', 'Backend']
@@ -26,7 +26,7 @@ function LoanWalkthrough() {
           <h2 id="flow-title">Inside LoanDesk</h2>
           <button className="icon-button" aria-label="Close walkthrough" onClick={() => dialog.current?.close()}><X /></button>
         </div>
-        <p className="route-label">Choose a sample decision path</p>
+        <p className="route-label">Follow the full workflow or <a className="link" href={loanDemo} target="_blank" rel="noreferrer">try the live demo <ArrowUpRight /></a></p>
         <div className="routes" role="group" aria-label="Sample decision path">
           {loanRoutes.map(({ label }, i) => <button key={label} aria-pressed={route === i} onClick={() => {
             setRoute(i)
@@ -80,7 +80,10 @@ export function Projects() {
             {project.stack.map(tool => <li key={tool}>{tool}</li>)}
           </ul>
           <div className="project-links">
-            {project.url === loanDesk && <LoanWalkthrough />}
+            {project.url === loanDesk && <>
+              <a className="link" href={loanDemo} target="_blank" rel="noreferrer">Live demo <ArrowUpRight /></a>
+              <LoanWalkthrough />
+            </>}
             {project.url === lab && <a className="link" href="#case-study">Case study <ArrowRight /></a>}
             <a className="link source" href={project.url} target="_blank" rel="noreferrer" aria-label={'View ' + project.title + ' on GitHub'}>
               <Github /> GitHub <ArrowUpRight />

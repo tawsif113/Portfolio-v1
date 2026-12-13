@@ -238,6 +238,10 @@ h1 svg { position: absolute; width: 99%; height: .155em; left: -2%; bottom: -.10
   transform: scale(.88);
 }
 .project:hover .art.loan::after { transform: scale(.95) }
+#loandesk .project-links { gap: 6px 10px }
+#loandesk .project-links .link { font-size: .82rem; gap: 4px }
+#loandesk .project-links .source svg:last-child { display: none }
+.route-label .link { display: inline-flex; font-size: inherit; gap: 3px }
 .route-label { font-size: .9rem; margin: 20px 0 10px }
 .routes { display: flex; flex-wrap: wrap; gap: 6px }
 .routes button { font-size: .82rem; border-radius: 8px; border: 1px solid var(--line); padding: 9px 11px }

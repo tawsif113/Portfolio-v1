@@ -8,7 +8,7 @@ A React and TypeScript portfolio featuring full-stack and backend projects, prof
 
 [Open the portfolio card](https://tawsif-portfolio.flaro-tech.com/#loandesk) and select **Follow a loan**. The interactive walkthrough compares two applications one taka apart, plus a decline. It explains why a returned application gets a new task ID, when a second approval is required and how the backend prevents duplicate decisions.
 
-The walkthrough runs locally in the visitor’s browser using illustrative steps. The [runnable application](https://github.com/tawsif113/LoanDesk#quick-start) uses React, Spring Boot, Flowable BPMN and PostgreSQL with Docker Compose. See its [architecture and transaction boundaries](https://github.com/tawsif113/LoanDesk/blob/main/docs/architecture.md) and [API examples](https://github.com/tawsif113/LoanDesk/blob/main/docs/api.md). The card image comes from the seeded workbench.
+The [live demo](https://loandesk-tawsif113.vercel.app/) runs each decision through Flowable and keeps sample cases in the current tab. The walkthrough runs locally in the visitor’s browser using illustrative steps. The [runnable application](https://github.com/tawsif113/LoanDesk#quick-start) uses React, Spring Boot, Flowable BPMN and PostgreSQL with Docker Compose. See its [architecture and transaction boundaries](https://github.com/tawsif113/LoanDesk/blob/main/docs/architecture.md) and [API examples](https://github.com/tawsif113/LoanDesk/blob/main/docs/api.md). The card image comes from the seeded workbench.
 
 ## Development
 
