@@ -227,7 +227,23 @@ h1 svg { position: absolute; width: 99%; height: .155em; left: -2%; bottom: -.10
   transition: transform .28s;
 }
 .project:hover .art::after { transform: scale(1.04) rotate(-3deg) }
-.bell { --pos: 0% 0%; --tint: #eee8fa }
+#loandesk { scroll-margin-top: calc(var(--header) + 22px) }
+.loan { --tint: #cbe9e5; overflow: hidden }
+.art.loan::after {
+  width: min(80%, 317px);
+  aspect-ratio: 1440 / 990;
+  background: url("assets/loandesk.webp") center / cover no-repeat;
+  border-radius: 8px;
+  box-shadow: 0 8px 20px #10363824;
+  transform: scale(.88);
+}
+.project:hover .art.loan::after { transform: scale(.95) }
+.route-label { font-size: .9rem; margin: 20px 0 10px }
+.routes { display: flex; flex-wrap: wrap; gap: 6px }
+.routes button { font-size: .82rem; border-radius: 8px; border: 1px solid var(--line); padding: 9px 11px }
+.routes button[aria-pressed=true] { background: var(--button); color: white; border-color: var(--button) }
+.walkthrough .resources { display: flex; padding-top: 16px; border-top: 1px solid var(--line) }
+.walkthrough .resources .link { font-size: .82rem }
 .database { --pos: 50% 0%; --tint: #dbefdf }
 .cookbook { --pos: 100% 0%; --tint: #fbe7cd }
 .shield { --pos: 0% 100%; --tint: #dfedfa }

@@ -1,33 +1,43 @@
 import { useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronDown, Github, Play, X } from 'lucide-react'
-import { deliverySteps, incidents, lab, projects } from './content'
+import { consistencyStep, incidents, lab, loanDesk, loanRoutes, loanSteps, projects } from './content'
 
 type Filter = 'All' | (typeof projects)[number]['category']
 const filters: Filter[] = ['All', 'Full-stack', 'Backend']
 
-function DeliveryWalkthrough() {
+function LoanWalkthrough() {
   const dialog = useRef<HTMLDialogElement>(null)
   const [index, setIndex] = useState(0)
-  const [title, story, trace] = deliverySteps[index]
-  const last = index === deliverySteps.length - 1
+  const [route, setRoute] = useState(1)
+  const steps = [...loanSteps, ...loanRoutes[route].steps, consistencyStep]
+  const [title, story, trace] = steps[index]
+  const last = index === steps.length - 1
 
   return <>
     <button className="link js" onClick={() => {
       setIndex(0)
+      setRoute(1)
       dialog.current?.showModal()
-    }}>Follow a broadcast <ArrowRight /></button>
+    }}>Follow a loan <ArrowRight /></button>
     <dialog ref={dialog} aria-labelledby="flow-title"
       onClick={event => { if (event.target === event.currentTarget) dialog.current?.close() }}>
       <div className="walkthrough">
         <div className="spread">
-          <h2 id="flow-title">Inside NotifyFlow</h2>
+          <h2 id="flow-title">Inside LoanDesk</h2>
           <button className="icon-button" aria-label="Close walkthrough" onClick={() => dialog.current?.close()}><X /></button>
         </div>
+        <p className="route-label">Choose a sample decision path</p>
+        <div className="routes" role="group" aria-label="Sample decision path">
+          {loanRoutes.map(({ label }, i) => <button key={label} aria-pressed={route === i} onClick={() => {
+            setRoute(i)
+            setIndex(Math.min(index, loanSteps.length))
+          }}>{label}</button>)}
+        </div>
         <div className="progress" aria-hidden="true">
-          {deliverySteps.map(([label], i) => <span key={label} className={i <= index ? 'done' : ''} />)}
+          {steps.map(([label], i) => <span key={label} className={i <= index ? 'done' : ''} />)}
         </div>
         <div aria-live="polite" aria-atomic="true">
-          <p className="kicker">Step {index + 1} of {deliverySteps.length}</p>
+          <p className="kicker">Step {index + 1} of {steps.length}</p>
           <h3>{title}</h3>
           <p>{story}</p>
           <code>{trace}</code>
@@ -37,6 +47,11 @@ function DeliveryWalkthrough() {
           <button className="button primary" onClick={() => last ? dialog.current?.close() : setIndex(index + 1)}>
             {last ? 'Finish' : 'Next step'} <ArrowRight />
           </button>
+        </div>
+        <div className="resources">
+          <a className="link" href={loanDesk + '/blob/main/docs/architecture.md'} target="_blank" rel="noreferrer">Architecture <ArrowUpRight /></a>
+          <a className="link" href={loanDesk + '/blob/main/backend/src/main/resources/processes/loan-origination.bpmn20.xml'} target="_blank" rel="noreferrer">BPMN file <ArrowUpRight /></a>
+          <a className="link" href={loanDesk + '/blob/main/docs/api.md'} target="_blank" rel="noreferrer">REST API <ArrowUpRight /></a>
         </div>
       </div>
     </dialog>
@@ -56,7 +71,7 @@ export function Projects() {
       <span className="sr-only" role="status">{shown.length} projects shown</span>
     </div>
     <div className="project-grid">
-      {shown.map(project => <article key={project.title} className="project">
+      {shown.map(project => <article key={project.title} id={project.url === loanDesk ? "loandesk" : undefined} className="project">
         <div className={'art ' + project.art} aria-hidden="true" />
         <div className="project-body">
           <h3>{project.title}</h3>
@@ -65,7 +80,7 @@ export function Projects() {
             {project.stack.map(tool => <li key={tool}>{tool}</li>)}
           </ul>
           <div className="project-links">
-            {project.title === 'NotifyFlow' && <DeliveryWalkthrough />}
+            {project.url === loanDesk && <LoanWalkthrough />}
             {project.url === lab && <a className="link" href="#case-study">Case study <ArrowRight /></a>}
             <a className="link source" href={project.url} target="_blank" rel="noreferrer" aria-label={'View ' + project.title + ' on GitHub'}>
               <Github /> GitHub <ArrowUpRight />

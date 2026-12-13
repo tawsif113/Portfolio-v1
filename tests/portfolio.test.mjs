@@ -46,3 +46,14 @@ test('all projects and six incident reports are accessible without client JavaSc
   assert.equal(incidents.length, 6)
   for (const issue of incidents) assert.ok(html.includes('/incidents/' + issue.report + '.md"'), issue.report)
 })
+
+test('the LoanDesk card includes the three walkthrough paths and source links', () => {
+  const repo = 'https://github.com/tawsif113/LoanDesk'
+  assert.ok(html.includes('id="loandesk"'))
+  for (const label of ['Follow a loan', 'BDT 500,000', 'BDT 500,001', 'Decline']) {
+    assert.ok(html.includes(label))
+  }
+  for (const path of ['docs/architecture.md', 'docs/api.md', 'backend/src/main/resources/processes/loan-origination.bpmn20.xml']) {
+    assert.ok(html.includes(repo + '/blob/main/' + path))
+  }
+})

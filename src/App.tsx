@@ -75,7 +75,7 @@ const skills = [
   [Monitor, 'Frontend', 'React, TypeScript, JavaScript, Next.js, HTML, CSS, Tailwind CSS, WebSocket'],
   [CodeXml, 'Backend', 'Java, Spring Boot, Spring Security, JPA, Hibernate, REST, OpenAPI, Node.js'],
   [Database, 'Data & messaging', 'PostgreSQL, MySQL, MongoDB, Redis, RabbitMQ, Flyway'],
-  [Workflow, 'Architecture', 'Domain-driven design, CQRS, sagas, transactional outbox, microservices, idempotency'],
+  [Workflow, 'Architecture', 'Flowable BPMN, domain-driven design, CQRS, sagas, transactional outbox, microservices, idempotency'],
   [ShieldCheck, 'Identity & access', 'Keycloak, OAuth 2.0, OpenID Connect, PKCE, JWT, role-based access control'],
   [TestTubeDiagonal, 'Testing & operations', 'JUnit, Mockito, Testcontainers, Docker, Gradle, GitHub Actions, Prometheus, Grafana'],
 ] as const

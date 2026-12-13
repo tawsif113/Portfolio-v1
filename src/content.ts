@@ -3,16 +3,17 @@ export const linkedin = 'https://linkedin.com/in/tawsifrahman113'
 export const academic = 'https://research.tawsifrahman.flaro-tech.com'
 export const email = 'tawsifcse113@gmail.com'
 export const resume = 'assets/Tawsif_Rahman_Java_Backend_Resume.pdf'
+export const loanDesk = github + '/LoanDesk'
 export const lab = github + '/spring-boot-rescue-lab'
 
 export const projects = [
   {
-    title: 'NotifyFlow',
+    title: 'LoanDesk',
     category: 'Full-stack',
-    art: 'bell',
-    url: github + '/NotifyFlow-Notification-Latency-Simulator',
-    summary: 'Send a broadcast from a React dashboard and watch it reach each recipient. WebSocket updates show delivery times as messages arrive.',
-    stack: ['React', 'TypeScript', 'Spring Boot', 'RabbitMQ'],
+    art: 'loan',
+    url: loanDesk,
+    summary: 'I built a loan review workbench for four roles. Flowable routes incomplete files back for correction and sends larger requests to a manager for a second approval.',
+    stack: ['React', 'Spring Boot', 'Flowable BPMN', 'PostgreSQL', 'Docker Compose'],
   },
   {
     title: 'Spring Boot Rescue Lab',
@@ -56,11 +57,34 @@ export const projects = [
   },
 ] as const
 
-export const deliverySteps = [
-  ['React dashboard', 'Compose a broadcast and select three recipients. The dashboard sends a single request to the API.', 'POST /api/notification-requests'],
-  ['Spring Boot & PostgreSQL', 'The API saves the request and creates a delivery record for each recipient. The dashboard can look these up by notification ID.', 'GET /api/notification-requests/{notificationId}/deliveries'],
-  ['RabbitMQ', 'The service publishes notification events. A consumer processes the queued deliveries asynchronously, so the send request can finish first.', 'Publisher → Queue → Consumer'],
-  ['WebSocket & React', 'Each recipient subscribes to a separate topic. As updates arrive, React refreshes the delivery status, coverage, and latency on the dashboard.', '/topic/notifications/{tenantId}/{userId}'],
+export const loanSteps = [
+  ['Start a case', 'An officer submits a sample application from React. Spring Boot stores the request ID in PostgreSQL and starts a Flowable process. Retrying the same request returns the original case.', 'POST /api/applications → loanOrigination'],
+  ['Request a correction', 'An analyst spots a missing statement and returns the file with a note. The officer responds and resubmits. Flowable creates a fresh verification task, so a stale tab cannot approve the corrected file.', 'verify → correct → verify'],
+  ['Hand off to credit review', 'The analyst verifies the file. The API checks the active task and its assigned role before recording a decision. The next reviewer sees the notes and the full history.', 'POST /api/applications/{id}/decisions'],
+]
+
+export const loanRoutes = [
+  {
+    label: 'BDT 500,000',
+    steps: [['Approve at the limit', 'The reviewer approves. The amount is exactly at the demo limit, so the BPMN gateway ends the process. No manager task is created.', 'review → approved']],
+  },
+  {
+    label: 'BDT 500,001',
+    steps: [
+      ['Route a larger request', 'One taka over the limit changes the route. The first approval leaves the application open and assigns a second task to the branch manager.', 'review → authorize'],
+      ['Record the final decision', 'The manager reads the earlier notes and approves the request. Flowable closes the process and the case moves to Decisions. The manager could also decline it.', 'authorize → approved'],
+    ],
+  },
+  {
+    label: 'Decline',
+    steps: [['Decline at credit review', 'The reviewer declines and records the reason. A decline ends the process at either amount. The timeline remains available for inspection.', 'review → declined']],
+  },
+]
+
+export const consistencyStep = [
+  'What if two reviewers click at once?',
+  'Spring Boot locks the application row and checks the current Flowable task ID. Only one decision commits. A PostgreSQL integration test races two decisions and verifies that the second gets a conflict.',
+  'SELECT … FOR UPDATE → 200 / 409',
 ]
 
 export const incidents = [
