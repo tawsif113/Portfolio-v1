@@ -13,8 +13,8 @@ export const projects = [
     category: 'Full-stack',
     art: 'loan',
     url: loanDesk,
-    summary: 'I built a loan review workbench for four roles. Flowable routes incomplete files back for correction and sends larger requests to a manager for a second approval.',
-    stack: ['React', 'Spring Boot', 'Flowable BPMN', 'PostgreSQL', 'Docker Compose'],
+    summary: 'I built a studio for loan approvals. Design a BPMN workflow, assign reviewers with a DMN table and run parallel CMMN investigations. Change a rule and see which loans it affects.',
+    stack: ['React', 'Spring Boot', 'Flowable 8', 'PostgreSQL', 'Docker Compose'],
   },
   {
     title: 'Spring Boot Rescue Lab',

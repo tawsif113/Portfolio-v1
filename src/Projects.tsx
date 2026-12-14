@@ -49,6 +49,7 @@ function LoanWalkthrough() {
           </button>
         </div>
         <div className="resources">
+          <a className="link" href={loanDesk + '/blob/main/docs/studio.md'} target="_blank" rel="noreferrer">Studio guide <ArrowUpRight /></a>
           <a className="link" href={loanDesk + '/blob/main/docs/architecture.md'} target="_blank" rel="noreferrer">Architecture <ArrowUpRight /></a>
           <a className="link" href={loanDesk + '/blob/main/backend/src/main/resources/processes/loan-origination.bpmn20.xml'} target="_blank" rel="noreferrer">BPMN file <ArrowUpRight /></a>
           <a className="link" href={loanDesk + '/blob/main/docs/api.md'} target="_blank" rel="noreferrer">REST API <ArrowUpRight /></a>
@@ -81,7 +82,7 @@ export function Projects() {
           </ul>
           <div className="project-links">
             {project.url === loanDesk && <>
-              <a className="link" href={loanDemo} target="_blank" rel="noreferrer">Live demo <ArrowUpRight /></a>
+              <a className="link" href={loanDemo + '#studio'} target="_blank" rel="noreferrer">Open studio <ArrowUpRight /></a>
               <LoanWalkthrough />
             </>}
             {project.url === lab && <a className="link" href="#case-study">Case study <ArrowRight /></a>}

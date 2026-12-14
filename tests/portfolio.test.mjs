@@ -51,10 +51,11 @@ test('the LoanDesk card includes the three walkthrough paths and source links', 
   const repo = 'https://github.com/tawsif113/LoanDesk'
   assert.ok(html.includes('id="loandesk"'))
   assert.ok(html.includes('href="https://loandesk-tawsif113.vercel.app/"'))
-  for (const label of ['Follow a loan', 'BDT 500,000', 'BDT 500,001', 'Decline']) {
+  assert.ok(html.includes('href="https://loandesk-tawsif113.vercel.app/#studio"'))
+  for (const label of ['Open studio', 'BPMN', 'DMN', 'CMMN', 'Follow a loan', 'BDT 500,000', 'BDT 500,001', 'Decline']) {
     assert.ok(html.includes(label))
   }
-  for (const path of ['docs/architecture.md', 'docs/api.md', 'backend/src/main/resources/processes/loan-origination.bpmn20.xml']) {
+  for (const path of ['docs/studio.md', 'docs/architecture.md', 'docs/api.md', 'backend/src/main/resources/processes/loan-origination.bpmn20.xml']) {
     assert.ok(html.includes(repo + '/blob/main/' + path))
   }
 })
